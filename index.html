@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AIML Department — GM University</title>
+    <style>
+         :root {
+            --brown: #5b3a29;
+            --gold: #f1d37c;
+            --lightgold: #faeecf;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --maxw: 1200px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+            color: var(--brown);
+            background: linear-gradient(270deg, var(--gold), var(--lightgold));
+            background-size: 400% 400%;
+            animation: bgmove 2s ease infinite;
+        }
+        
+        @keyframes bgmove {
+            0% {
+                background-position: 0% 50%
+            }
+            50% {
+                background-position: 100% 50%
+            }
+            100% {
+                background-position: 0% 50%
+            }
+        }
+        
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 20px
+        }
+        /* Header */
+        
+        header {
+            background: #5b1f1f;
+            color: white
+        }
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold), #f5d694);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--brown)
+        }
+        
+        nav {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-weight: 600
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.08)
+        }
+        
+        .cta {
+            background: #D3A646;
+            color: var(--brown);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 700
+        }
+        /* Buttons */
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease
+        }
+        
+        .btn-primary {
+            background: var(--brown);
+            color: white
+        }
+        
+        .btn-primary:hover {
+            background: #7a4a30
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--brown);
+            background: transparent;
+            color: var(--brown)
+        }
+        
+        .btn-outline:hover {
+            background: var(--brown);
+            color: white
+        }
+        /* Sections */
+        
+        section {
+            padding: 30px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.05)
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+        
+        .section-title h2 {
+            margin: 0
+        }
+        
+        .card {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out
+        }
+        
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+        
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 18px
+        }
+        
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px
+        }
+        /* Footer */
+        
+        footer {
+            background: #5b1f1f;
+            color: white;
+            padding: 18px;
+            margin-top: 30px
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px
+        }
+        /* Responsive */
+        
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+            .two-col {
+                grid-template-columns: 1fr
+            }
+            .hero-right {
+                order: 2
+            }
+        }
+        /* Hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            padding: 28px
+        }
+        
+        .hero-left {
+            padding: 18px
+        }
+        
+        .eyebrow {
+            color: var(--brown);
+            font-weight: 700
+        }
+        
+        .hero h1 {
+            margin: 6px 0 12px;
+            font-size: 34px;
+            color: var(--brown)
+        }
+        
+        .hero p {
+            line-height: 1.5
+        }
+        
+        .hero .actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px
+        }
+        
+        .stat-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px
+        }
+        
+        .stat {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 8px;
+            flex: 1;
+            text-align: center
+        }
+        
+        .stat h3 {
+            margin: 0;
+            color: var(--brown)
+        }
+        
+        .hero-right {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.85));
+            padding: 18px;
+            border-radius: 10px
+        }
+        
+        .programs-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+        
+        .program-card {
+            width: calc(50% - 5px);
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06)
+        }
+        /* small utilities */
+        
+        .muted {
+            color: #775f4a
+        }
+        
+        .nav-fixed {
+            position: sticky;
+            top: 0;
+            z-index: 40
+        }
+        
+        .event-details {
+            display: none;
+            background: #f9f9f9;
+            padding: 12px 18px;
+            border-left: 4px solid #5b1f1f;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        .faculty-slider-wrapper {
+            overflow: hidden;
+            width: 100%;
+            padding: 20px 0;
+        }
+        
+        .faculty-slider {
+            display: flex;
+            gap: 24px;
+            animation: slideLeft 40s linear infinite;
+        }
+        
+        .faculty-card {
+            min-width: 280px;
+            max-width: 280px;
+            background: linear-gradient(135deg, #fffbe6, #f9e7b5);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(211, 166, 70, 0.12);
+            padding: 24px 20px;
+            border-left: 8px solid #D3A646;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        
+        .faculty-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #f9e7b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 4px solid #D3A646;
+        }
+        
+        .faculty-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .faculty-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #5b1f1f;
+            margin-bottom: 4px;
+        }
+        
+        .faculty-title {
+            font-size: 1rem;
+            color: #775f4a;
+            margin-bottom: 8px;
+        }
+        
+        .faculty-note {
+            font-size: 0.95rem;
+            color: #775f4a;
+            margin-bottom: 10px;
+        }
+        
+        .faculty-link {
+            color: #D3A646;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        @keyframes slideLeft {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- (content unchanged, only style and scripts updated) -->
+
+    <header class="nav-fixed">
+        <div class="topbar wrap">
+            <div class="brand">
+                <div class="logo" style="padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                    <img src="https://gmu.ac.in/assets/imgs/logo.jpg" alt="GMU Logo" style="width:56px;height:56px;object-fit:contain;border-radius:8px;">
+                </div>
+                <div>
+                    <div style="font-weight:800">GM University</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.9)">AIML Department</div>
+                </div>
+            </div>
+            <nav aria-label="main navigation">
+                <a href="#about">About</a>
+                <a href="#hod">HoD</a>
+                <a href="#programs">Programs</a>
+                <a href="#faculty">Faculty</a>
+                <a href="#research">Research</a>
+                <a href="#projects">Projects</a>
+                <a href="#admissions">Admissions</a>
+                <a class="cta" href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <!-- HERO with big background image + stats -->
+        <section class="hero" style="background-image:url('/mnt/data/screencapture-gmu-ac-in-2025-09-14-11_37_17.png');background-size:cover;background-position:center; border-radius:10px; overflow:hidden;padding:48px 28px;">
+            <div style="background:linear-gradient(180deg,rgba(250,238,207,0.85),rgba(241,211,124,0.6));padding:18px;border-radius:10px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+                <div style="flex:1;min-width:500px">
+                    <div class="eyebrow"> GM University • AIML Department </div>
+                    <h1 style="color:#5b1f1f;">Igniting Innovation in Artificial Intelligence & Machine Learning</h1>
+                    <p>Leading education, research and industry collaboration — building products, publishing research and creating start-ups.</p>
+                    <div class="actions" style="margin-top:14px">
+                        <a class="btn btn-primary" href="#programs" style="background:#5b1f1f;color:white;">Programs</a>
+                        <a class="btn btn-outline" href="#admissions" style="background:#5b1f1f;color:white;">Admissions</a>
+                        <a class="btn btn-outline" href="#contact" style="background:#5b1f1f;color:white;">Enquire</a>
+                    </div>
+                </div>
+                <div style="min-width:320px;display:flex;flex-direction:column;gap:12px">
+                    <div style="display:flex;gap:8px">
+                        <div class="stat" style="flex:1">
+                            <h3 class="counter" data-target="10000">0</h3>
+                            <div class="muted">Students (All GMU)</div>
+                        </div>
+                        <div class="stat" style="flex:1">
+                            <h3 class="counter" data-target="67">0</h3>
+                            <div class="muted">Programs (University)</div>
+                        </div>
+                        <div class="stat" style="flex:1">
+                            <h3 class="counter" data-target="350">0</h3>
+                            <div class="muted">Experienced Faculty</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center">
+                        <div class="card" style="padding:10px;min-width:150px;text-align:center">
+                            <div style="font-weight:700">Apply Online</div>
+                            <div class="muted" style="font-size:13px">Admissions open</div>
+                        </div>
+                        <div class="card" style="padding:10px;min-width:150px;text-align:center">
+                            <div style="font-weight:700">Visit Campus</div>
+                            <div class="muted" style="font-size:13px">Open house dates</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About -->
+        <section id="about">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">About the Department</h2>
+            </div>
+            <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:32px;">
+                <div style="flex:2;min-width:320px;">
+                    <h3 style="color:#7c4a03;margin-top:0">Why Choose AIML at GMU?</h3>
+                    <ul style="color:#775f4a;font-size:1.08rem;line-height:1.7;margin-bottom:0;padding-left:22px;">
+                        <li><b>Cutting-edge Curriculum:</b> Learn the latest in AI, ML, Data Science, and Robotics, designed with industry leaders.</li>
+                        <li><b>Real-world Projects:</b> Work on funded research, startup incubation, and live industry collaborations.
+                        </li>
+                        <li><b>Top Placement Opportunities:</b> 40+ LPA highest package, global recruiters, and 100% placement assistance.</li>
+                        <li><b>Expert Faculty:</b> Learn from award-winning professors and active researchers in AI and ML.
+                        </li>
+                        <li><b>Vibrant Student Life:</b> Hackathons, tech fests, AI clubs, and international exchange programs.
+                        </li>
+                        <li><b>Future-ready Skills:</b> Build products, publish research, and launch your own AI startup.
+                        </li>
+                    </ul>
+                    <div style="margin-top:18px;color:#D3A646;font-weight:700;font-size:1.1rem;">Join AIML at GMU and become a leader in the AI revolution!</div>
+                </div>
+                <div style="flex:1;min-width:320px;display:flex;justify-content:center;align-items:center;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2227FfMgAS06APRiSZRnSQ4JRS5t4vBfeuVVy3SHuq1tk8BfYwNey90mIkO-t13qfxAo&usqp=CAU" alt="Robotic AIML Theme" style="width:240px;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 28px rgba(211,166,70,0.15);border:6px solid #f9e7b5;">
+                </div>
+            </div>
+        </section>
+        <!-- HoD -->
+        <section id="hod">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">HOD’s Message</h2>
+            </div>
+            <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:32px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:36px;">
+                <div style="flex:1;min-width:260px;display:flex;justify-content:center;align-items:center;">
+                    <img src="https://cdn.pixabay.com/photo/2024/02/27/02/17/ai-generated-8599235_1280.jpg" alt="Dr. Trisha Hegde" style="width:240px;height:240px;object-fit:cover;border-radius:50%;box-shadow:0 10px 36px rgba(211,166,70,0.18);border:7px solid #f9e7b5;">
+                </div>
+                <div style="flex:2;min-width:320px;">
+                    <h3 style="color:#5b1f1f;margin-top:0;margin-bottom:10px;font-size:1.45rem;letter-spacing:0.5px;">
+                        Message from the HOD</h3>
+                    <div style="background:rgba(255,251,230,0.7);border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(211,166,70,0.08);color:#775f4a;font-size:1.12rem;line-height:1.8;">
+                        Welcome to the Department of Artificial Intelligence & Machine Learning at GMU!<br><br> At AIML, we foster a culture of curiosity, innovation, and collaboration. Our students are encouraged to think beyond boundaries, engage in
+                        hands-on learning, and contribute to impactful research. With a future-focused curriculum and strong industry ties, we prepare you to become pioneers in the AI revolution.<br><br> Join us to unlock your potential and shape the
+                        future of technology!
+                    </div>
+                    <div style="margin-top:18px;color:#5b1f1f;font-weight:700;font-size:1.13rem;letter-spacing:0.5px;">
+                        Dr. Trisha Hegde<br><span style="font-size:1rem;color:#5b1f1f;">Head of Department</span></div>
+                </div>
+            </div>
+        </section>
+        <!-- VMO -->
+        <section id="vmo">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Vision, Mission & Objectives
+                </h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:32px">
+                <!-- Vision Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#D3A646;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Vision</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">Vision</span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">To be a center of excellence in Artificial Intelligence and Machine Learning education, research, and innovation.</div>
+                </div>
+                <!-- Mission Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#D3A646;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Mission</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">Mission</span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">To empower students with cutting-edge knowledge and skills in AI & ML, fostering creativity, ethical values, and leadership for societal impact.</div>
+                </div>
+                <!-- Objectives Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#D3A646;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Objectives</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">Objectives</span>
+                    </div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Deliver industry-relevant curriculum</li>
+                        <li>Promote interdisciplinary research</li>
+                        <li>Encourage innovation and entrepreneurship</li>
+                        <li>Instill ethical and responsible AI practices</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="programs">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">
+                    Programs & Courses Offered
+                </h2>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:32px">
+
+                <!-- UG Program Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);
+                border-radius:18px;
+                box-shadow:0 8px 32px rgba(211,166,70,0.12);
+                padding:40px 22px 28px 22px;
+                position:relative;
+                border-left:8px solid #D3A646;
+                transition:transform .2s;">
+                    <span style="position:absolute;top:16px;right:16px;
+                   background:#D3A646;color:#fff;
+                   font-size:0.85rem;padding:5px 14px;
+                   border-radius:999px;font-weight:700;">
+                        UG Flagship
+                    </span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f;">
+                            B.Tech in AI & ML
+                        </span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px;">
+                        4 Years • Full Time
+                    </div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Industry internships (Google, Microsoft, TCS)</li>
+                        <li>Startup incubation support</li>
+                        <li>Capstone projects with real clients</li>
+                        <li>Specializations: Computer Vision, NLP, Robotics</li>
+                    </ul>
+                </div>
+
+                <!-- PG Program Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);
+                border-radius:18px;
+                box-shadow:0 8px 32px rgba(211,166,70,0.12);
+                padding:40px 22px 28px 22px;
+                position:relative;
+                border-left:8px solid #D3A646;
+                transition:transform .2s;">
+                    <span style="position:absolute;top:16px;right:16px;
+                   background:#D3A646;color:#fff;
+                   font-size:0.85rem;padding:5px 14px;
+                   border-radius:999px;font-weight:700;">
+                        PG Research
+                    </span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f;">
+                            M.Tech in AI
+                        </span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px;">
+                        2 Years • Full Time
+                    </div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Research labs: CV, NLP, Reinforcement Learning</li>
+                        <li>International conference participation</li>
+                        <li>Industry-sponsored projects</li>
+                        <li>AI Ethics & Governance modules</li>
+                    </ul>
+                </div>
+
+                <!-- PhD Program Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);
+                border-radius:18px;
+                box-shadow:0 8px 32px rgba(211,166,70,0.12);
+                padding:40px 22px 28px 22px;
+                position:relative;
+                border-left:8px solid #D3A646;
+                transition:transform .2s;">
+                    <span style="position:absolute;top:16px;right:16px;
+                   background:#D3A646;color:#fff;
+                   font-size:0.85rem;padding:5px 14px;
+                   border-radius:999px;font-weight:700;">
+                        Doctoral
+                    </span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f;">
+                            PhD in ML
+                        </span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px;">
+                        3–5 Years • Full/Part Time
+                    </div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Global research collaborations</li>
+                        <li>Publication in top journals</li>
+                        <li>Teaching assistantships</li>
+                        <li>Flexible research tracks</li>
+                    </ul>
+                </div>
+
+                <!-- Certificate Program Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);
+                border-radius:18px;
+                box-shadow:0 8px 32px rgba(211,166,70,0.12);
+                padding:40px 22px 28px 22px;
+                position:relative;
+                border-left:8px solid #D3A646;
+                transition:transform .2s;">
+                    <span style="position:absolute;top:16px;right:16px;
+                   background:#D3A646;color:#fff;
+                   font-size:0.85rem;padding:5px 14px;
+                   border-radius:999px;font-weight:700;">
+                        Certificate
+                    </span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f;">
+                            AI & ML Certificate
+                        </span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px;">
+                        6 Months • Part Time
+                    </div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Weekend classes for working professionals</li>
+                        <li>Project-based learning</li>
+                        <li>Industry-recognized certification</li>
+                        <li>Placement support</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- Learning resources -->
+        <section id="resources">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Department Learning Resources
+                </h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:32px">
+                <!-- Labs Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#7c4a03;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Labs</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:2.2rem;color:#7c4a03;margin-right:10px">🧑‍🔬</span>
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">AI Lab</span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">AI Lab, Robotics Lab, Data Engineering Lab, GPU cluster access.</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>50+ high-end workstations</li>
+                        <li>NVIDIA DGX systems</li>
+                        <li>Robotics kits</li>
+                        <li>VR/AR equipment</li>
+                    </ul>
+                </div>
+                <!-- Online Learning Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#3b82f6;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Online</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:2.2rem;color:#3b82f6;margin-right:10px">🌐</span>
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">Online Learning</span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Subscription access to major courses, datasets, reading lists and GitHub repositories curated by faculty.</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>Coursera Campus</li>
+                        <li>Udacity Nanodegrees</li>
+                        <li>Kaggle competitions</li>
+                        <li>GitHub Education</li>
+                    </ul>
+                </div>
+                <!-- Library Resources Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;transition:transform .2s;">
+                    <span style="position:absolute;top:18px;right:18px;background:#D3A646;color:#fff;font-size:0.85rem;padding:5px 14px;border-radius:999px;font-weight:700;">Library</span>
+                    <div style="display:flex;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:2.2rem;color:#D3A646;margin-right:10px">📚</span>
+                        <span style="font-size:1.3rem;font-weight:700;color:#5b1f1f">Library Resources</span>
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Departmental reading room with access to journals and conference proceedings.</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;padding-left:18px;">
+                        <li>500+ specialized books</li>
+                        <li>Access to IEEE, Springer, ACM</li>
+                        <li>Online learning platforms</li>
+                        <li>Research databases</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- Faculty -->
+        <section id="faculty">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Faculty Profiles</h2>
+            </div>
+
+            <div class="faculty-slider-wrapper">
+                <div class="faculty-slider">
+
+                    <!-- Faculty Card 1 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Priya Sharma">
+                        </div>
+                        <div class="faculty-name">Dr. Priya Sharma</div>
+                        <div class="faculty-title">Head of Department</div>
+                        <div class="faculty-note">Computer Vision, Deep Learning. ICCV Best Paper Award 2024.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                    <!-- Faculty Card 2 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Rohit Kumar">
+                        </div>
+                        <div class="faculty-name">Dr. Rohit Kumar</div>
+                        <div class="faculty-title">Associate Professor</div>
+                        <div class="faculty-note">NLP & ML. Research on transformer architectures.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                    <!-- Faculty Card 3 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Anjali Menon">
+                        </div>
+                        <div class="faculty-name">Dr. Anjali Menon</div>
+                        <div class="faculty-title">Assistant Professor</div>
+                        <div class="faculty-note">Explainable AI for healthcare. Student mentorship lead.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                    <!-- Faculty Card 4 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Karan Patel">
+                        </div>
+                        <div class="faculty-name">Dr. Karan Patel</div>
+                        <div class="faculty-title">Senior Lecturer</div>
+                        <div class="faculty-note">Cybersecurity and Blockchain. Author of 2 textbooks.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                    <!-- Faculty Card 5 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Dr. Meera Joshi">
+                        </div>
+                        <div class="faculty-name">Dr. Meera Joshi</div>
+                        <div class="faculty-title">Lecturer</div>
+                        <div class="faculty-note">Human-Computer Interaction. UX research and design.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                    <!-- Faculty Card 6 -->
+                    <div class="faculty-card">
+                        <div class="faculty-photo">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Dr. Arvind Rao">
+                        </div>
+                        <div class="faculty-name">Dr. Arvind Rao</div>
+                        <div class="faculty-title">Visiting Faculty</div>
+                        <div class="faculty-note">IoT and Embedded Systems. Industry consultant.</div>
+                        <a href="#" class="faculty-link">View Profile</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Research -->
+        <section id="research">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Research & Publications
+                </h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Researcher Card 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:90px;height:90px;border-radius:50%;background:#f9e7b5;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Arjun Patel" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Dr. Arjun Patel</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Research Coordinator</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;margin-bottom:10px;">Specialist in Explainable AI for healthcare. Led funded projects in medical AI, published in top journals.
+                        <br><b>Recent:</b> Patel et al. (2024) — Explainable AI for healthcare.
+                    </div>
+                    <a href="#" style="color:#D3A646;font-weight:700;text-decoration:none;font-size:0.95rem;">View
+                        Research</a>
+                </div>
+
+                <!-- Researcher Card 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:90px;height:90px;border-radius:50%;background:#f9e7b5;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Dr. Meera Jain" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Dr. Meera Jain</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Senior Researcher</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;margin-bottom:10px;">Expert in NLP & ML. Led industry-funded projects on transformer architectures and autonomous drones.
+                        <br><b>Recent:</b> Jain et al. (2023) — Efficient Transformer architectures.
+                    </div>
+                    <a href="#" style="color:#D3A646;font-weight:700;text-decoration:none;font-size:0.95rem;">View
+                        Research</a>
+                </div>
+            </div>
+        </section>
+        <!-- Projects -->
+        <section id="projects">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Student Projects & Product Models</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Unique Project Card 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.10);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Smart Traffic Analyzer
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Project</div>
+                    <div style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;">AI-powered system for real-time traffic flow analysis and congestion prediction. Deployed in city pilot program.</div>
+                    <a href="#" style="color:#D3A646;font-weight:700;text-decoration:none;font-size:0.95rem;">View
+                        Details</a>
+                </div>
+
+                <!-- Unique Project Card 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.10);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">AgroBot</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Product Model</div>
+                    <div style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;">Autonomous robot for crop monitoring and weed detection. Features computer vision and IoT integration. Prototype tested on local farms.</div>
+                    <a href="#" style="color:#D3A646;font-weight:700;text-decoration:none;font-size:0.95rem;">View
+                        Demo</a>
+                </div>
+
+                <!-- Unique Project Card 3 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.10);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">SignEase</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Project</div>
+                    <div style="color:#775f4a;font-size:0.98rem;margin-bottom:10px;">AI-based sign language recognition and translation app for inclusive communication. Available on Android and iOS.</div>
+                    <a href="#" style="color:#D3A646;font-weight:700;text-decoration:none;font-size:0.95rem;">View
+                        Details</a>
+                </div>
+            </div>
+        </section>
+        <!-- Admissions -->
+        <section id="admissions">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Admission Activities</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Unique Admission Card 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Admissions Coordinator
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Ms. Ritu Kapoor</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;margin-bottom:10px;">Email: admissions@aiml.gmu.edu
+                        <br>Phone: +91-98765-43210</div>
+                    <div style="margin-top:10px;color:#7c4a03;font-size:0.98rem;font-weight:600;">Guides students through the application process and eligibility criteria.</div>
+                </div>
+
+                <!-- Unique Admission Card 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Application Process
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Step-by-step Guidance</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;text-align:left;margin-bottom:10px;padding-left:18px;">
+                        <li>Online application portal</li>
+                        <li>Document verification</li>
+                        <li>Entrance exam & interview</li>
+                        <li>Final selection & enrollment</li>
+                    </ul>
+                    <div style="margin-top:10px;color:#7c4a03;font-size:0.98rem;font-weight:600;">Transparent and student-friendly process for all programs.</div>
+                </div>
+
+                <!-- Unique Admission Card 3 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Key Dates & Info</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Admissions Timeline</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;text-align:left;margin-bottom:10px;padding-left:18px;">
+                        <li>Applications Open: 1st May</li>
+                        <li>Entrance Exam: 15th June</li>
+                        <li>Interviews: 25th June</li>
+                        <li>Results Announced: 5th July</li>
+                    </ul>
+                    <div style="margin-top:10px;color:#7c4a03;font-size:0.98rem;font-weight:600;">Stay updated for notifications and deadlines.</div>
+                </div>
+            </div>
+        </section>
+        <!-- IQAC -->
+        <section id="iqac">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">IQAC Documents</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:36px;justify-content:center;margin-top:24px;">
+                <!-- IQAC Coordinator Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:32px 28px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;min-width:320px;max-width:400px;transition:transform .2s;">
+                    <div style="width:110px;height:110px;border-radius:50%;background:#f9e7b5;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px;border:4px solid #D3A646;">
+                        <img src="https://static.vecteezy.com/system/resources/previews/037/040/518/non_2x/ai-generated-a-female-employee-smiling-at-her-computer-in-an-office-free-photo.jpeg" alt="IQAC Coordinator" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">IQAC Coordinator</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Ms. Ananya Rao</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;margin-bottom:10px;">Email: iqac@aiml.gmu.edu
+                    </div>
+                    <div style="margin-top:10px;color:#7c4a03;font-size:0.98rem;font-weight:600;text-align:center;">
+                        Ensures quality assurance, compliance, and continuous improvement for the department.</div>
+                </div>
+
+                <!-- IQAC Documents Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:32px 28px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;min-width:320px;max-width:400px;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Annual Quality Reports
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Latest Documents</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;text-align:left;margin-bottom:10px;padding-left:18px;">
+                        <li><a href="#" style="color:#5b1f1f;text-decoration:underline;font-weight:600;">AQAR 2023-24
+                                (PDF)</a></li>
+                        <li><a href="#" style="color:#5b1f1f;text-decoration:underline;font-weight:600;">Department
+                                Annual Report</a></li>
+                    </ul>
+                    <div style="margin-top:10px;color:#7c4a03;font-size:0.98rem;font-weight:600;text-align:center;">
+                        Download and review quality assurance documents for AIML.</div>
+                </div>
+            </div>
+        </section>
+        <!-- Placements -->
+        <section id="placements">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Placement Activities</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Placement Coordinator Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:90px;height:90px;border-radius:50%;background:#f9e7b5;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Mr. Arjun Singh" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Mr. Arjun Singh</div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">Placement Coordinator</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;margin-bottom:10px;">Email: placements@aiml.gmu.edu
+                        <br>Guides students through placement drives and career opportunities.
+                    </div>
+                </div>
+
+                <!-- Placement Stats Card -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="font-size:1.2rem;font-weight:700;color:#5b1f1f;margin-bottom:4px">Placement Highlights
+                    </div>
+                    <div style="color:#775f4a;font-size:1rem;margin-bottom:8px">2025 Batch</div>
+                    <ul style="color:#775f4a;font-size:0.98rem;text-align:left;margin-bottom:10px;padding-left:18px;">
+                        <li>Highest Package: <span style="color:#5b1f1f;font-weight:700;">40 LPA</span></li>
+                        <li>Average Package: 6.2 LPA</li>
+                        <li>Top Recruiters: Google, Microsoft, TCS, Amazon</li>
+                        <li>100% Placement Assistance</li>
+                    </ul>
+                    <div style="margin-top:10px;color:#5b1f1f;font-size:0.98rem;font-weight:600;">Record-breaking placements and global opportunities.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="achievements">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Faculty Achievements</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Faculty Achievement 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Priya Sharma" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Dr. Priya Sharma</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Best Paper Award at ICCV 2024 for research in Computer Vision.<br>Her work on deep learning for medical imaging has been published in top journals and inspired student projects across the department.</div>
+                </div>
+
+                <!-- Faculty Achievement 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Rohit Kumar" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Dr. Rohit Kumar</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Patent filed for innovative Edge AI model in real-time analytics.<br>He regularly mentors student research teams and has received national grants for AI in smart cities.</div>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top:40px;">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Student Achievements</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Student Achievement 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/43.jpg" alt="Amit Kumar" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Amit Kumar</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Winner of National Hackathon 2024 for AI-powered chatbot project.<br>He also led the university team to victory in the Smart India Hackathon and published a paper in IEEE Xplore.</div>
+                </div>
+
+                <!-- Student Achievement 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sneha Reddy" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Sneha Reddy</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Secured internship at Google for outstanding performance in ML research.<br>She is the founder of the AIML Student Club and has won multiple awards for her work in data science competitions.</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Notice / Events / Cards like screenshot -->
+        <section id="events">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Notices & Events</h2>
+            </div>
+            <div class="card visible" style="padding:12px">
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+
+                    <div class="event-tab" onclick="showDetails('recent')">
+                        <div style="min-width:200px;background:#5b1f1f;color:white;padding:14px;border-radius:8px;cursor:pointer">
+                            Recent Events<br /><small>GW Tech Fest</small>
+                        </div>
+                    </div>
+
+                    <div class="event-tab" onclick="showDetails('forthcoming')">
+                        <div style="min-width:200px;background:#5b1f1f;color:white;padding:14px;border-radius:8px;cursor:pointer">
+                            Forthcoming Events<br /><small>Alumni Meet</small>
+                        </div>
+                    </div>
+
+                    <div class="event-tab" onclick="showDetails('faculty')">
+                        <div style="min-width:200px;background:#5b1f1f;color:white;padding:14px;border-radius:8px;cursor:pointer">
+                            Faculty Corner<br /><small>Publications</small>
+                        </div>
+                    </div>
+
+                    <div class="event-tab" onclick="showDetails('student')">
+                        <div style="min-width:200px;background:#5b1f1f;color:white;padding:14px;border-radius:8px;cursor:pointer">
+                            Student Corner<br /><small>Competitions</small>
+                        </div>
+                    </div>
+
+                    <div class="event-tab" onclick="showDetails('special')">
+                        <div style="min-width:200px;background:#5b1f1f;color:white;padding:14px;border-radius:8px;cursor:pointer">
+                            Special Notice<br /><small>AI & ML Symposium on Sept 30</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Details Section (only one visible at a time) -->
+                <div id="recent" class="event-details">
+                    <ul>
+                        <li>Keynote by Dr. A. Mehta</li>
+                        <li>Hackathon with 200+ participants</li>
+                        <li>Robotics demo by final-year students</li>
+                    </ul>
+                </div>
+
+                <div id="forthcoming" class="event-details">
+                    <ul>
+                        <li>Scheduled for October 15</li>
+                        <li>Panel discussion with alumni entrepreneurs</li>
+                        <li>Networking dinner and campus tour</li>
+                    </ul>
+                </div>
+
+                <div id="faculty" class="event-details">
+                    <ul>
+                        <li>AI Ethics paper published in IEEE Journal</li>
+                        <li>Research on quantum computing underway</li>
+                        <li>Faculty exchange program with MIT</li>
+                    </ul>
+                </div>
+
+                <div id="student" class="event-details">
+                    <ul>
+                        <li>Inter-college coding challenge next week</li>
+                        <li>Debate finals on September 20</li>
+                        <li>Robotics League registration open</li>
+                    </ul>
+                </div>
+
+                <div id="special" class="event-details">
+                    <ul>
+                        <li>Guest speakers from Google and NVIDIA</li>
+                        <li>Live demos of ML models</li>
+                        <li>Workshops on AI tools and ethics</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Alumni -->
+        <section id="alumni">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Alumni</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:24px">
+                <!-- Alumni Profile 1 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/23.jpg" alt="Amit Kumar" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Amit Kumar</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">ML Engineer @ Google
+                        <br>Developed scalable AI models for global products.</div>
+                </div>
+
+                <!-- Alumni Profile 2 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/women/47.jpg" alt="Sneha Reddy" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Sneha Reddy</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Researcher @ IIIT<br>Published impactful papers in NLP and AI ethics.</div>
+                </div>
+
+                <!-- Alumni Profile 3 -->
+                <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;position:relative;border-left:8px solid #D3A646;display:flex;flex-direction:column;align-items:center;transition:transform .2s;">
+                    <div style="width:80px;height:80px;border-radius:50%;background:#f9e7b5;overflow:hidden;margin-bottom:12px;border:4px solid #D3A646;">
+                        <img src="https://randomuser.me/api/portraits/men/64.jpg" alt="Rahul Verma" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="font-weight:700;color:#5b1f1f;font-size:1.1rem;margin-bottom:4px">Rahul Verma</div>
+                    <div style="color:#775f4a;font-size:0.98rem;text-align:center;">Startup Founder<br>Founded AI-driven healthtech startup, featured in Forbes 30 Under 30.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-title">
+                <h2 style="font-size:2.2rem;color:#5b1f1f;font-weight:900;letter-spacing:1px;">Contact & Enquiries
+                </h2>
+            </div>
+            <div style="background:linear-gradient(135deg,#fffbe6,#f9e7b5);border-radius:18px;box-shadow:0 8px 32px rgba(211,166,70,0.12);padding:28px 22px;">
+                <form id="contactForm">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <input name="name" placeholder="Your name" style="flex:1;padding:10px;border-radius:6px;border:1px solid #ddd">
+                        <input name="email" placeholder="Email" style="flex:1;padding:10px;border-radius:6px;border:1px solid #ddd">
+                    </div>
+                    <div style="margin-top:8px"><textarea name="msg" placeholder="Message" style="width:100%;min-height:100px;padding:10px;border-radius:6px;border:1px solid #ddd"></textarea>
+                    </div>
+                    <div style="margin-top:8px"><button class="btn btn-primary" type="submit" style="background:#5b1f1f;color:white;">Send Enquiry</button></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap footer-grid">
+            <div>
+                <strong>AIML Department</strong>
+                <div style="font-size:13px;margin-top:6px">GM University<br />Address line 1, City — PIN</div>
+            </div>
+            <div>
+                <strong>Quick Links</strong>
+                <div style="margin-top:8px"><a href="#" style="color:white;display:block;text-decoration:none">Admissions</a><a href="#" style="color:white;display:block;text-decoration:none">Programs</a></div>
+            </div>
+            <div>
+                <strong>Contact</strong>
+                <div style="margin-top:8px">Email: aiml@aiml.gmu.edu<br />Phone: +91-11-1234-5678</div>
+            </div>
+            <div>
+                <strong>Social</strong>
+                <div style="margin-top:8px">LinkedIn • Twitter • YouTube</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            })
+        });
+
+        // contact form handler
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you! Your enquiry has been noted (this is a static demo).');
+                this.reset();
+            });
+        }
+
+        // reveal cards on scroll
+        const cards = document.querySelectorAll('.card');
+        const reveal = () => {
+            const trigger = window.innerHeight * 0.85;
+            cards.forEach(card => {
+                const top = card.getBoundingClientRect().top;
+                if (top < trigger) {
+                    card.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        function showDetails(id) {
+            const allDetails = document.querySelectorAll('.event-details');
+            allDetails.forEach(div => div.style.display = 'none'); // Hide all
+
+            const selected = document.getElementById(id);
+            if (selected) {
+                selected.style.display = 'block'; // Show selected
+            }
+        }
+
+        const counters = document.querySelectorAll('.counter');
+
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 200; // Adjust speed here
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 20); // Adjust delay here
+                } else {
+                    counter.innerText = target.toLocaleString(); // Format with commas
+                }
+            };
+
+            updateCount();
+        });
+    </script>
+</body>
+
+</html>
